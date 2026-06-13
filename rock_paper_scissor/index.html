@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Rock Paper Scissors</h1>
+
+        <div class="score-board">
+            <div class="score">
+                <h3>You</h3>
+                <p id="user-score">0</p>
+            </div>
+
+            <div class="score">
+                <h3>Computer</h3>
+                <p id="computer-score">0</p>
+            </div>
+        </div>
+
+        <div class="choices">
+            <button class="choice" id="rock" onclick="
+                
+               computer_chose = computer_choice();
+
+                result = generate_result('rock', computer_chose);
+
+                update_score();
+
+                display_result('rock',computer_chose);
+
+                   
+                "
+            >✊</button>
+
+
+            <button class="choice" id="paper"  
+            onclick="
+                
+                 computer_chose = computer_choice();
+
+                result = generate_result('paper', computer_chose);
+
+                update_score();
+
+               display_result('paper',computer_chose);
+                "
+            
+            
+            >✋</button>
+
+
+
+            <button class="choice" id="scissors"
+            onclick="
+                
+                computer_chose = computer_choice();
+
+                result = generate_result('scissors', computer_chose);
+
+                update_score(); 
+                display_result('scissors',computer_chose);
+                 "
+            
+            >✌️</button>
+        </div>
+
+        <div class="result">
+            <p id="message">Choose your move!</p>
+        </div>
+    </div>
+
+
+<script>
+let user_score = 0;
+let computer_score = 0;
+let computer_chose = '';
+let tie_score = 0;
+
+let scorestr = localStorage.getItem('score');
+let score = JSON.parse(scorestr) || {
+    user_score: 0,
+    computer_score: 0,
+    tie_score: 0,
+};
+// let score ={
+//     user_score:0,
+//     computer_score:0,
+//     tie_score: 0,
+// };
+
+
+function update_score(){
+    document.getElementById('user-score').textContent = user_score;
+    document.getElementById('computer-score').textContent = computer_score;
+}
+
+function computer_choice(){
+
+    computer_chose = Math.random()*3;
+
+                if(computer_chose > 0 && computer_chose <=1){
+                      computer_chose = 'rock';
+                }
+                else if(computer_chose > 1 && computer_chose <=2){
+                      computer_chose = 'paper';
+                } else{
+                    computer_chose = 'scissors';
+                }
+
+                return computer_chose;
+           
+}
+
+function generate_result(usermove, computermove){
+    let result = '';
+    if(usermove === computermove){
+        result = `It's a tie`;
+        tie_score++;
+    } else if((usermove === 'rock' && computermove === 'scissors') || 
+              (usermove === 'paper' && computermove === 'rock') || 
+              (usermove === 'scissors' && computermove === 'paper')){
+        result = `You Won`;
+        user_score++;
+    } else {
+        result = `Computer Won`;
+        computer_score++;
+    }
+    return result;
+     
+}
+
+function display_result(usermove, computermove){
+
+    localStorage.setItem('score', JSON.stringify({
+        user_score: user_score,
+        computer_score: computer_score,
+        tie_score: tie_score
+    }));
+
+    alert(`You choose ${usermove}, computer choose ${computermove}
+
+${result}
+
+You Won: ${user_score},
+Computer Won: ${computer_score},
+Tie: ${tie_score}`);
+}
+
+
+
+
+
+</script>
+</body>
+</html>
